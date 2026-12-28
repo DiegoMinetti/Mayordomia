@@ -1,5 +1,7 @@
 node_modules
 dist
+desktop-dist
+desktop/node_modules
 coverage
 
 # env files (never commit secrets)

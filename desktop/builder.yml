@@ -1,0 +1,19 @@
+appId: ar.com.fewlines.mayordomia
+productName: Mayordomia
+artifactName: Mayordomia-${version}-${os}-${arch}.${ext}
+directories:
+  output: desktop-dist
+files:
+  - main.cjs
+  - package.json
+mac:
+  target: dmg
+  identity: null
+  icon: icon.png
+win:
+  target: nsis
+  icon: icon.png
+linux:
+  target: AppImage
+  category: Office
+  icon: icon.png

@@ -2,6 +2,12 @@
 
 **Organización para servir.** PWA multi-organización para coordinar sedes, solicitudes, eventos, recursos y operación congregacional, con los datos de cada organización alojados en su propia cuenta de Google.
 
+## [Descargar la última versión para escritorio](https://github.com/DiegoMinetti/Mayordomia/releases/latest)
+
+Elegí el archivo en **Assets**. Para Mac con Apple Silicon usá el DMG arm64 y para Intel el DMG x64. En Windows de 64 bits ejecutá el EXE. En Linux x64 otorgá permiso de ejecución al AppImage y abrilo.
+
+La aplicación abre [Mayordomía](https://mayordomia.fewlines.com.ar/) y requiere conexión. Los instaladores se distribuyen sin firma de desarrollador. Cada etiqueta `vX.Y.Z` lanza la compilación y publicación en GitHub Actions.
+
 > Estado: construcción inicial. El alcance implementado y pendiente se controla en `TODO.md`; la matriz de fases está en [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Arquitectura en una frase

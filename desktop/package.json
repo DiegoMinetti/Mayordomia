@@ -1,0 +1,15 @@
+{
+  "name": "mayordomia-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "description": "Mayordomía para escritorio",
+  "author": "Diego Minetti",
+  "scripts": {
+    "package": "electron-builder --config builder.yml --publish never"
+  },
+  "devDependencies": {
+    "electron": "42.11.18",
+    "electron-builder": "26.18.0"
+  }
+}

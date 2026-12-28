@@ -1,5 +1,10 @@
 # Mayordomía — bitácora maestra de continuidad
 
+## Descargas de escritorio
+
+- El proyecto independiente en `desktop/` abre la instalación web de producción. La Action `desktop.yml` construye cuatro instaladores y publica la versión en Releases con SHA256SUMS.txt al crear una etiqueta de versión o ejecutar el workflow manualmente.
+- Pendiente para distribución firmada: configurar certificados de Apple y Windows y notarización de macOS.
+
 Actualizado: 2026-08-30. Este archivo es la fuente rápida para retomar el proyecto con otro modelo. La especificación original está en `/Users/diegominetti/Downloads/MAYORDOMIA_PROMPT_MAESTRO.md`; la documentación normativa está en `docs/`.
 
 ## Estado comprobado

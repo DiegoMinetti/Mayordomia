@@ -1,0 +1,69 @@
+name: Mayordomía para escritorio
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versión sin v (por ejemplo 0.1.0)
+        required: true
+        type: string
+permissions:
+  contents: read
+env:
+  TAG: ${{ github.event_name == 'push' && github.ref_name || format('v{0}', inputs.version) }}
+jobs:
+  build:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: macos-15, target: mac, arch: arm64, ext: dmg}
+          - {runner: macos-15, target: mac, arch: x64, ext: dmg}
+          - {runner: windows-2025, target: win, arch: x64, ext: exe}
+          - {runner: ubuntu-24.04, target: linux, arch: x64, ext: AppImage}
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm version "${TAG#v}" --no-git-tag-version --allow-same-version
+          node --check main.cjs
+          npm run package -- --${{ matrix.target }} --${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}-${{ matrix.arch }}
+          path: desktop/desktop-dist/Mayordomia-*.${{ matrix.ext }}
+          if-no-files-found: error
+          compression-level: 0
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: installers
+          merge-multiple: true
+      - name: Publicar los cuatro instaladores
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd installers
+          test "$(ls -1 | wc -l)" -eq 4
+          sha256sum Mayordomia-* > SHA256SUMS.txt
+          gh release create "$TAG" --target "$GITHUB_SHA" --latest --title "Mayordomía $TAG" \
+            --notes 'Mac Apple Silicon: DMG arm64. Mac Intel: DMG x64. Windows x64: EXE. Linux x64: AppImage (dar permiso de ejecución). Instaladores sin firma de desarrollador. Requiere conexión a https://mayordomia.fewlines.com.ar/.' \
+            Mayordomia-* SHA256SUMS.txt

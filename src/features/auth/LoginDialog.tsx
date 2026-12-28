@@ -18,7 +18,6 @@ import {
   Tabs,
   Tab,
 } from '@mui/material';
-import { startAuthentication as startPasskey } from '@simplewebauthn/browser';
 import { ApiCallError, useAuth } from '../../integrations/auth';
 
 interface LoginDialogProps {
